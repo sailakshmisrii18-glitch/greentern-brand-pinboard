@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sailakshmi × Greentern: A Speculative Brief</title>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Nunito:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #100B1F;
+  --board: #130D24;
+  --rose:     #FFB5C8;
+  --sage:     #B5E8C8;
+  --lavender: #CDB5FF;
+  --peach:    #FFD4B5;
+  --sky:      #B5DCFF;
+  --yellow:   #FFF5B5;
+  --mint:     #B5FFE4;
+  --ink:      #18103A;
+  --ink-mid:  #2D2060;
+  --white:    #FAF8FF;
+  --muted:    rgba(255,255,255,0.32);
+  --pin-red:  #FF5E5E;
+  --pin-gold: #FFD166;
+  --pin-teal: #06D6A0;
+  --hand: 'Architects Daughter', cursive;
+  --body: 'Nunito', sans-serif;
+  --mono: 'DM Mono', monospace;
+  --clear: 'Inter', sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  font-family:var(--body);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* dot grid */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:radial-gradient(circle,rgba(255,255,255,0.065) 1px,transparent 1px);
+  background-size:26px 26px;
+  pointer-events:none;z-index:0;
+}
+
+/* scrollbar */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:#3D1F7A;border-radius:2px;}
+
+/* ── TOPBAR ── */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:300;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 28px;
+  background:rgba(16,11,31,0.9);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.topbar-brand{
+  font-family:var(--hand);font-size:17px;color:var(--white);
+  display:flex;align-items:center;gap:10px;
+}
+.live-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--pin-teal);
+  box-shadow:0 0 8px var(--pin-teal);
+  animation:blink 2s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.topbar-meta{
+  font-family:var(--mono);font-size:11px;color:var(--muted);
+}
+
+/* ── BOARD ── */
+.board{
+  position:relative;
+  padding:96px 36px 160px;
+  max-width:1260px;
+  margin:0 auto;
+  z-index:1;
+}
+
+/* ── TAPE ── */
+.tape{
+  position:absolute;
+  top:-11px;left:50%;transform:translateX(-50%);
+  width:56px;height:18px;
+  background:rgba(255,245,181,0.38);
+  border-radius:2px;z-index:10;
+}
+.tape-tl{position:absolute;top:-10px;left:18px;transform:rotate(-14deg);width:48px;height:16px;background:rgba(255,245,181,0.35);border-radius:2px;z-index:10;}
+.tape-tr{position:absolute;top:-10px;right:18px;transform:rotate(11deg);width:48px;height:16px;background:rgba(255,245,181,0.35);border-radius:2px;z-index:10;}
+
+/* ── PIN ── */
+.pin{
+  position:absolute;top:-8px;left:50%;transform:translateX(-50%);
+  width:14px;height:14px;border-radius:50%;z-index:10;
+  box-shadow:0 2px 8px rgba(0,0,0,0.55);
+}
+.pin::after{
+  content:'';position:absolute;
+  width:3px;height:9px;background:rgba(0,0,0,0.22);
+  border-radius:2px;bottom:-7px;left:50%;transform:translateX(-50%);
+}
+
+/* ── STICKY ── */
+.sticky{
+  position:relative;border-radius:3px;
+  padding:18px 16px 22px;
+  cursor:pointer;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease;
+  box-shadow:3px 4px 16px rgba(0,0,0,0.38);
+}
+.sticky::after{
+  content:'';position:absolute;bottom:0;right:0;
+  width:0;height:0;border-style:solid;
+  border-width:0 0 16px 16px;
+  border-color:transparent transparent rgba(0,0,0,0.1) transparent;
+}
+.sticky:hover{
+  transform:scale(1.05) rotate(0deg)!important;
+  box-shadow:6px 12px 32px rgba(0,0,0,0.48);
+  z-index:80!important;
+}
+.s-title{font-family:var(--hand);font-size:14px;color:var(--ink);margin-bottom:7px;line-height:1.3;}
+.s-body{font-family:var(--body);font-size:12px;color:var(--ink-mid);line-height:1.55;}
+.s-tag{font-family:var(--mono);font-size:9px;margin-top:10px;opacity:0.5;text-transform:uppercase;letter-spacing:1px;color:var(--ink);}
+
+/* ── CARD ── */
+.card{
+  position:relative;background:var(--white);
+  border-radius:8px;padding:22px;
+  cursor:pointer;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease;
+  box-shadow:4px 6px 22px rgba(0,0,0,0.42);
+}
+.card:hover{
+  transform:scale(1.025) rotate(0deg)!important;
+  box-shadow:8px 18px 48px rgba(0,0,0,0.52);
+  z-index:80!important;
+}
+.c-label{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#8878B0;margin-bottom:8px;}
+.c-title{font-family:var(--hand);font-size:18px;color:var(--ink);margin-bottom:7px;line-height:1.25;}
+.c-body{font-family:var(--body);font-size:12.5px;color:#3A2E6A;line-height:1.6;}
+.c-hint{font-family:var(--mono);font-size:10px;color:#A090C8;margin-top:12px;}
+
+/* ── ROTATIONS ── */
+.rn4{transform:rotate(-4deg);}
+.rn3{transform:rotate(-3deg);}
+.rn2{transform:rotate(-2deg);}
+.rn1{transform:rotate(-1deg);}
+.r0{transform:rotate(0deg);}
+.r1{transform:rotate(1deg);}
+.r2{transform:rotate(2deg);}
+.r3{transform:rotate(3deg);}
+.r4{transform:rotate(4deg);}
+
+/* ── LAYOUT ROWS ── */
+.row{display:flex;gap:22px;align-items:flex-start;margin-bottom:26px;flex-wrap:wrap;}
+
+/* widths */
+.wsm{width:200px;min-width:180px;}
+.wmd{width:280px;min-width:240px;}
+.wlg{width:360px;min-width:300px;}
+.wxl{flex:1;min-width:300px;}
+
+/* ── HERO CARD ── */
+.hero-card{
+  flex:1;min-width:300px;
+  background:linear-gradient(135deg,#1C0A40,#2A1060,#160838);
+  border-radius:14px;padding:36px 30px 32px;
+  position:relative;overflow:hidden;
+  box-shadow:6px 10px 36px rgba(0,0,0,0.55);
+  border:1px solid rgba(205,181,255,0.12);
+}
+.hero-card::before{
+  content:'';position:absolute;
+  top:-80px;right:-80px;width:260px;height:260px;
+  border-radius:50%;background:rgba(205,181,255,0.07);
+}
+.hero-card::after{
+  content:'';position:absolute;
+  bottom:-60px;left:-40px;width:180px;height:180px;
+  border-radius:50%;background:rgba(6,214,160,0.04);
+}
+.hero-eyebrow{
+  font-family:var(--mono);font-size:10px;letter-spacing:3px;
+  text-transform:uppercase;color:rgba(205,181,255,0.5);margin-bottom:18px;
+}
+.hero-h1{
+  font-family:var(--hand);font-size:clamp(26px,3.5vw,40px);
+  color:var(--white);line-height:1.2;margin-bottom:14px;position:relative;
+}
+.hero-h1 span{color:var(--lavender);}
+.hero-p{
+  font-family:var(--body);font-size:13.5px;
+  color:rgba(205,181,255,0.65);line-height:1.7;max-width:380px;position:relative;
+}
+.hero-name{
+  font-family:var(--hand);font-size:15px;
+  color:var(--lavender);margin-top:22px;position:relative;
+}
+
+/* ── FICTIONAL NOTE ── */
+.fictional-note{
+  background:var(--yellow);
+  width:210px;min-width:190px;
+}
+
+/* ── MODAL ── */
+.overlay{
+  position:fixed;inset:0;
+  background:rgba(8,4,18,0.88);
+  z-index:500;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;pointer-events:none;
+  transition:opacity .28s ease;
+  backdrop-filter:blur(10px);
+}
+.overlay.open{opacity:1;pointer-events:all;}
+.modal{
+  background:var(--white);border-radius:16px;
+  max-width:660px;width:100%;
+  max-height:88vh;overflow-y:auto;
+  position:relative;
+  transform:scale(.9) translateY(24px);
+  transition:transform .32s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 48px 120px rgba(0,0,0,0.65);
+}
+.overlay.open .modal{transform:scale(1) translateY(0);}
+.modal::-webkit-scrollbar{width:4px;}
+.modal::-webkit-scrollbar-thumb{background:#C4B5FD;border-radius:2px;}
+
+.m-head{
+  padding:26px 26px 18px;
+  border-bottom:2px dashed rgba(0,0,0,0.07);
+  position:sticky;top:0;background:var(--white);
+  border-radius:16px 16px 0 0;z-index:2;
+  display:flex;align-items:flex-start;gap:14px;
+}
+.m-head-text{flex:1;}
+.m-eyebrow{font-family:var(--mono);font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:#9080B8;margin-bottom:5px;}
+.m-title{font-family:var(--hand);font-size:22px;color:var(--ink);line-height:1.2;}
+.m-close{
+  width:30px;height:30px;border-radius:50%;
+  border:1.5px solid rgba(0,0,0,0.1);background:transparent;
+  cursor:pointer;font-size:14px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ink);flex-shrink:0;transition:background .18s;
+}
+.m-close:hover{background:rgba(0,0,0,0.06);}
+.m-body{padding:22px 26px 30px;}
+
+/* modal elements */
+.m-sec{margin-bottom:20px;}
+.m-lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:#9080B8;margin-bottom:8px;}
+.m-txt{font-family:var(--body);font-size:13.5px;color:#2D2060;line-height:1.7;}
+.m-hl{
+  background:#F0EBFF;border-radius:8px;
+  padding:13px 15px;font-family:var(--body);
+  font-size:13px;color:var(--ink);line-height:1.65;margin:10px 0;
+  border-left:3px solid var(--lavender);
+}
+.m-hl.warn{background:#FFF8EC;border-left-color:#FFD166;}
+.m-hl.good{background:#EFFFEF;border-left-color:#06D6A0;}
+.m-hl.bad{background:#FFF0F0;border-left-color:#FF5E5E;}
+
+.m-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0;}
+.m-stat{background:#F4F1FF;border-radius:10px;padding:14px;text-align:center;}
+.m-stat-n{font-family:var(--hand);font-size:26px;color:#5B21B6;display:block;}
+.m-stat-l{font-size:11px;color:#9080B8;margin-top:2px;}
+
+.m-ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
+.m-before{background:#FFF0F0;border:1.5px solid #FFCDD2;border-radius:10px;padding:13px;}
+.m-after{background:#EFFFEF;border:1.5px solid #C8E6C9;border-radius:10px;padding:13px;}
+.m-ba-lbl{font-family:var(--mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;font-weight:600;}
+.m-before .m-ba-lbl{color:#E57373;}
+.m-after .m-ba-lbl{color:#66BB6A;}
+.m-before li,.m-after li{font-size:12px;line-height:1.9;list-style:none;color:#2D2060;}
+.m-before li::before{content:'✕  ';color:#E57373;}
+.m-after li::before{content:'✓  ';color:#66BB6A;}
+
+.m-email{background:#F8F5FF;border:1.5px solid #E2D5F8;border-radius:10px;padding:14px;margin-bottom:10px;}
+.m-email-type{display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 8px;border-radius:10px;background:#EDE5FF;color:#6D28D9;margin-bottom:6px;}
+.m-email-subj{font-family:var(--body);font-size:13px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+.m-email-body{font-size:12.5px;color:#4A3880;line-height:1.75;white-space:pre-line;}
+
+.m-ai-step{margin-bottom:12px;}
+.m-ai-lbl{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px;}
+.m-ai-box{border-radius:8px;padding:11px 13px;font-size:13px;line-height:1.6;}
+.m-ai-box.prompt{background:#EDE5FF;color:#4C1D95;font-family:var(--mono);font-size:11.5px;}
+.m-ai-box.raw{background:#F8F5FF;color:#6B7280;font-style:italic;}
+.m-ai-box.think{background:#FFFBEB;color:#92400E;font-style:italic;}
+.m-ai-box.final{background:#EFFFEF;color:#1A5C2E;font-weight:600;border:1.5px solid #C8E6C9;}
+
+.m-kanban{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px;}
+.m-kcol{background:#F4F1FF;border-radius:10px;padding:12px;}
+.m-kcol-ttl{font-family:var(--mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.m-kdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.m-kcard{background:#FFF;border-radius:6px;padding:9px;margin-bottom:6px;font-size:12px;color:var(--ink);border:1px solid rgba(0,0,0,0.05);box-shadow:0 1px 4px rgba(0,0,0,0.05);}
+.m-kcard-meta{font-family:var(--mono);font-size:9px;color:#9080B8;margin-top:4px;}
+
+.m-calendar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;}
+.m-cal-day{background:#F4F1FF;border-radius:8px;padding:10px;}
+.m-cal-day .day-n{font-family:var(--mono);font-size:9px;color:#9080B8;margin-bottom:5px;}
+.m-cal-day .day-type{display:inline-block;font-family:var(--mono);font-size:8.5px;padding:2px 6px;border-radius:8px;margin-bottom:4px;}
+.m-cal-day .day-c{font-size:11px;color:var(--ink);line-height:1.4;}
+.type-t{background:#EDE5FF;color:#6D28D9;}
+.type-d{background:#FFF3D0;color:#92400E;}
+.type-s{background:#E0FFF4;color:#0D6E47;}
+.type-e{background:#FFE8E8;color:#C53030;}
+
+/* ── FOOTER ── */
+.footer-wrap{
+  margin-top:44px;
+  background:linear-gradient(135deg,#140830,#1E0A40,#120828);
+  border-radius:16px;padding:52px 40px;
+  text-align:center;position:relative;overflow:hidden;
+  border:1px solid rgba(205,181,255,0.08);
+  box-shadow:0 12px 60px rgba(0,0,0,0.5);
+}
+.footer-wrap::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(205,181,255,0.07) 0%,transparent 65%);
+}
+.footer-h{
+  font-family:var(--hand);font-size:clamp(28px,4.5vw,50px);
+  color:var(--white);margin-bottom:10px;position:relative;line-height:1.2;
+}
+.footer-h span{color:var(--lavender);}
+.footer-sub{
+  font-family:var(--body);font-size:14.5px;
+  color:rgba(205,181,255,0.55);max-width:400px;
+  margin:0 auto 36px;line-height:1.7;position:relative;
+}
+
+/* CONTACT — uses Inter for maximum clarity */
+.contacts{
+  display:flex;justify-content:center;gap:40px;
+  flex-wrap:wrap;margin-bottom:36px;position:relative;
+}
+.contact-item{text-align:left;}
+.contact-lbl{
+  font-family:'Inter',sans-serif;font-size:10px;font-weight:500;
+  letter-spacing:2px;text-transform:uppercase;
+  color:rgba(205,181,255,0.4);margin-bottom:5px;
+}
+.contact-val{
+  font-family:'Inter',sans-serif;font-size:16px;font-weight:600;
+  color:#E8E0FF;text-decoration:none;
+  letter-spacing:0;
+  transition:color .18s;
+}
+.contact-val:hover{color:#FFFFFF;}
+.contact-val.phone{font-size:17px;letter-spacing:0.5px;}
+
+.apply-btn{
+  display:inline-block;position:relative;
+  background:var(--lavender);color:var(--ink);
+  font-family:var(--hand);font-size:17px;
+  padding:14px 38px;border-radius:50px;
+  text-decoration:none;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 8px 28px rgba(205,181,255,0.28);
+}
+.apply-btn:hover{transform:scale(1.04);box-shadow:0 16px 44px rgba(205,181,255,0.38);}
+
+.footer-note{
+  font-family:'Inter',sans-serif;font-size:11px;font-weight:400;
+  color:rgba(255,255,255,0.18);margin-top:22px;position:relative;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .board{padding:84px 16px 120px;}
+  .row{flex-direction:column;gap:16px;}
+  .wsm,.wmd,.wlg,.wxl{width:100%;min-width:0;}
+  .fictional-note{width:100%;}
+  [class*='rn'],[class*='r1'],[class*='r2'],[class*='r3'],[class*='r4']{transform:none!important;}
+  .m-stats{grid-template-columns:repeat(2,1fr);}
+  .m-ba{grid-template-columns:1fr;}
+  .m-kanban{grid-template-columns:1fr;}
+  .m-calendar{grid-template-columns:repeat(2,1fr);}
+  .contacts{flex-direction:column;align-items:center;gap:22px;}
+  .footer-wrap{padding:36px 20px;}
+  .contact-val{font-size:15px;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="live-dot"></div>
+    Sailakshmi × Greentern: Speculative Work
+  </div>
+  <div class="topbar-meta">Marketing Associate Application · June 2026</div>
+</div>
+
+<!-- MODAL OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <div class="m-head">
+      <div class="m-head-text">
+        <div class="m-eyebrow" id="mEye"></div>
+        <div class="m-title" id="mTitle"></div>
+      </div>
+      <button class="m-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="m-body" id="mBody"></div>
+  </div>
+</div>
+
+<!-- BOARD -->
+<div class="board">
+
+  <!-- ROW 1 — HERO + FICTIONAL NOTE + META STICKIES -->
+  <div class="row">
+
+    <!-- HERO -->
+    <div class="hero-card rn1">
+      <div class="tape"></div>
+      <div class="hero-eyebrow">greentern · marketing associate · speculative work · june 2026</div>
+      <h1 class="hero-h1">You shared a brief.<br>I made something with <span>it.</span></h1>
+      <p class="hero-p">This isn't a portfolio or a promise. I invented a fictional client, built a real brief around it, and worked through it the way I actually think. Everything here is speculative, but the thinking is genuine. Click anything.</p>
+      <div class="hero-name">Sailakshmi Sri R.</div>
+    </div>
+
+    <div class="sticky fictional-note r3" style="width:215px;min-width:195px;">
+      <div class="pin" style="background:var(--pin-red);"></div>
+      <div class="s-title">📌 heads up</div>
+      <div class="s-body">
+        <strong>Sundal is a brand I made up.</strong><br><br>
+        It's a fictional grocery chain, born in Chennai and expanded into Singapore and KL.<br><br>
+        This is speculative work, a passion project to show how I think. No affiliation with any real brand.<br><br>
+        The loyalty problem is very real though. APAC retail brands face this every day.
+      </div>
+      <div class="s-tag">fictional brand · real thinking</div>
+    </div>
+
+    <!-- DATE STICKY -->
+    <div class="sticky wsm rn3" style="background:var(--sky);">
+      <div class="pin" style="background:#4A90D9;left:35%;"></div>
+      <div class="s-title">🗓 created</div>
+      <div class="s-body">June 2026<br><br>Built as a speculative brief for my Greentern application.</div>
+      <div class="s-tag">mktg associate · greentern</div>
+    </div>
+
+  </div>
+
+  <!-- ROW 2 — SUNDAL CLIENT CARDS -->
+  <div class="row">
+
+    <div class="sticky wmd r2" style="background:var(--sage);" onclick="openModal('sundal-who')">
+      <div class="pin" style="background:var(--pin-teal);"></div>
+      <div class="s-title">🛒 What is Sundal?</div>
+      <div class="s-body">Born in Chennai, expanded across APAC: Singapore, KL, Bengaluru. Health grocery chain. Warm in-store experience. Broken digital one.</div>
+      <div class="s-tag">click → client snapshot</div>
+    </div>
+
+    <div class="sticky wmd rn2" style="background:var(--rose);" onclick="openModal('sundal-problem')">
+      <div class="pin" style="background:var(--pin-red);"></div>
+      <div class="s-title">😬 The number</div>
+      <div class="s-body">900K loyalty members. 19% active. That's not a loyalty program, that's a mailing list with a points column.</div>
+      <div class="s-tag">click → full breakdown</div>
+    </div>
+
+    <div class="sticky wmd r1" style="background:var(--peach);" onclick="openModal('insight')">
+      <div class="pin" style="background:var(--pin-gold);"></div>
+      <div class="s-title">💭 the thing I noticed</div>
+      <div class="s-body">Best-performing store in the whole chain. 61% repeat rate. Zero loyalty app. Just a WhatsApp group.</div>
+      <div class="s-tag">click → the observation</div>
+    </div>
+
+    <div class="card wsm rn1" onclick="openModal('personas')">
+      <div class="tape-tl"></div>
+      <div class="c-label">Research · Personas</div>
+      <div class="c-title">👥 Three customers</div>
+      <div class="c-body">Meera, Priya & Arjun. Three people, three different reasons the program isn't working for them.</div>
+      <div class="c-hint">click to open →</div>
+    </div>
+
+  </div>
+
+  <!-- ROW 3 — CAMPAIGN + HEADLINE STICKY -->
+  <div class="row">
+
+    <div class="sticky wsm r3" style="background:var(--yellow);" onclick="openModal('headline')">
+      <div class="tape"></div>
+      <div class="s-title">✏️ first draft</div>
+      <div class="s-body">"Greentern Helps Sundal Optimize CRM Through AI-Powered Solutions"</div>
+      <div class="s-body" style="margin-top:8px;font-weight:700;color:#7C4A00;">→ I scrapped it. Here's why.</div>
+      <div class="s-tag">click → draft vs final</div>
+    </div>
+
+    <div class="card wlg rn1" onclick="openModal('campaign')">
+      <div class="tape-tr"></div>
+      <div class="c-label">Campaign Strategy</div>
+      <div class="c-title">💡 "Sundal knows you."</div>
+      <div class="c-body">One campaign idea. The hook, the thinking, where it runs, what we're measuring. Not a 40-slide strategy deck, just one clear idea executed well.</div>
+      <div class="c-hint">click to open →</div>
+    </div>
+
+    <div class="card wmd r2" onclick="openModal('onepager')">
+      <div class="pin" style="background:var(--pin-gold);left:65%;"></div>
+      <div class="c-label">Collateral · One-Pager</div>
+      <div class="c-title">📄 The one-pager</div>
+      <div class="c-body">The actual Sundal client brief, formatted like a real Greentern document. First draft vs what I sent.</div>
+      <div class="c-hint">click to open →</div>
+    </div>
+
+  </div>
+
+  <!-- ROW 4 — WEBINAR + CASE STUDY -->
+  <div class="row">
+
+    <div class="card wxl r1" onclick="openModal('webinar')">
+      <div class="tape-tl"></div>
+      <div class="c-label">Webinar Campaign</div>
+      <div class="c-title">📡 "Why 81% of loyalty programs are expensive mailing lists"</div>
+      <div class="c-body">Webinar concept for APAC retail CXOs. Five emails written in full, from invite to follow-up. Click to read all of them.</div>
+      <div class="c-hint">click to open →</div>
+    </div>
+
+    <div class="card wlg rn2" onclick="openModal('casestudy')">
+      <div class="tape-tr"></div>
+      <div class="c-label">Case Study</div>
+      <div class="c-title">📋 Sundal × Greentern</div>
+      <div class="c-body">Challenge, what Greentern did, what changed. Written the way a real B2B consulting case study reads, not a LinkedIn success post.</div>
+      <div class="c-hint">click to open →</div>
+    </div>
+
+  </div>
+
+  <!-- ROW 5 — CONTENT + KANBAN + REPORTING + AI -->
+  <div class="row">
+
+    <div class="card wmd rn1" onclick="openModal('content')">
+      <div class="pin" style="background:var(--pin-teal);left:40%;"></div>
+      <div class="c-label">Content Strategy</div>
+      <div class="c-title">📅 30 days of LinkedIn</div>
+      <div class="c-body">A month mapped out. Three posts written in full. The kind that get engagement, not "excited to share" energy.</div>
+      <div class="c-hint">click to open →</div>
+    </div>
+
+    <div class="card wmd r2" onclick="openModal('kanban')">
+      <div class="tape"></div>
+      <div class="c-label">Project Management</div>
+      <div class="c-title">🗂 The board</div>
+      <div class="c-body">Everything tracked. Brief → In Progress → Review → Done. Nothing slipped through.</div>
+      <div class="c-hint">click to open →</div>
+    </div>
+
+    <div class="card wmd rn2" onclick="openModal('reporting')">
+      <div class="tape-tl"></div>
+      <div class="c-label">Reporting & Analysis</div>
+      <div class="c-title">📊 Week 8: What Moved</div>
+      <div class="c-body">Four metrics. Three things I noticed. One thing the tech team hasn't fixed yet. (I flagged it.)</div>
+      <div class="c-hint">click to open →</div>
+    </div>
+
+    <div class="card wmd r1" onclick="openModal('ai')">
+      <div class="tape-tr"></div>
+      <div class="c-label">AI-First Workflow</div>
+      <div class="c-title">🤖 How I actually used AI</div>
+      <div class="c-body">Two moments where AI gave me something boring and I rewrote it. Prompt → raw output → what I changed and why.</div>
+      <div class="c-hint">click to open →</div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-wrap">
+    <div class="footer-h">
+      This is how I think.<br><span>Not a claim. The work.</span>
+    </div>
+    <p class="footer-sub">
+      Early in my career. Not early in my curiosity.<br>
+      I'd rather show you what I can do than tell you I can do it.
+    </p>
+
+    <div class="contacts">
+      <div class="contact-item">
+        <div class="contact-lbl">Email</div>
+        <a href="mailto:sailakshmisrii18@gmail.com" class="contact-val">sailakshmisrii18@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-lbl">Mobile</div>
+        <a href="tel:+918247016315" class="contact-val phone">+91 82470 16315</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-lbl">LinkedIn</div>
+        <a href="https://linkedin.com/in/sai-lakshmi-sri" class="contact-val" target="_blank">sai-lakshmi-sri</a>
+      </div>
+    </div>
+
+    <a href="mailto:sailakshmisrii18@gmail.com" class="apply-btn">Consider this an application ✦</a>
+
+    <div class="footer-note">
+      Sundal is an entirely fictional brand created as a speculative creative exercise. All scenarios, data, and client details are invented. No affiliation with or intention to represent any real company or brand. · Sailakshmi Sri R. · MBA Marketing · Sri Sathya Sai Institute of Higher Learning · 2024–2026
+    </div>
+  </div>
+
+</div><!-- /board -->
+
+<!-- ── MODAL DATA ── -->
+<script>
+const DATA = {
+
+'sundal-who':{
+  eye:'Client Brief · Sundal (Fictional)',
+  title:'Who Is Sundal?',
+  html:`
+  <div class="m-sec">
+    <div class="m-lbl">The brand</div>
+    <div class="m-txt">Sundal is a fictional grocery and health food chain, a speculative brief I built to think through a real type of client problem. It's inspired by the kind of consumer brand Greentern works with: regional, fast-scaled, APAC-present, with a CRM gap that's common in retail.</div>
+  </div>
+  <div class="m-sec">
+    <div class="m-stats">
+      <div class="m-stat"><span class="m-stat-n">63</span><div class="m-stat-l">Stores · India + SEA</div></div>
+      <div class="m-stat"><span class="m-stat-n">2016</span><div class="m-stat-l">Founded in Chennai</div></div>
+      <div class="m-stat"><span class="m-stat-n">₹420Cr</span><div class="m-stat-l">Annual revenue</div></div>
+    </div>
+  </div>
+  <div class="m-sec">
+    <div class="m-lbl">The story</div>
+    <div class="m-txt">Started as a small organic store in Nungambakkam, Chennai by two ex-FMCG folks who wanted to make clean eating accessible. They scaled across Chennai, Bengaluru, then into Singapore and Kuala Lumpur. A very realistic APAC expansion path (think Lenskart, Mamaearth).</div>
+  </div>
+  <div class="m-hl">India is part of Asia Pacific (APAC). Sundal is an Indian brand that expanded into Southeast Asia, which is exactly the kind of cross-market consumer journey Greentern's practice is built around.</div>
+  <div class="m-sec">
+    <div class="m-lbl">Why Greentern would work with them</div>
+    <div class="m-txt">Sundal has the scale, the customer base, and the loyalty problem. They need a CRM and personalisation overhaul, not a tech rebuild, but smarter use of what already exists. That's Greentern's exact practice area.</div>
+  </div>`
+},
+
+'sundal-problem':{
+  eye:'The Problem · Sundal',
+  title:'900K Members. 19% Active.',
+  html:`
+  <div class="m-sec">
+    <div class="m-stats">
+      <div class="m-stat"><span class="m-stat-n" style="color:#E57373;">900K</span><div class="m-stat-l">Loyalty members</div></div>
+      <div class="m-stat"><span class="m-stat-n" style="color:#E57373;">19%</span><div class="m-stat-l">Actually active</div></div>
+      <div class="m-stat"><span class="m-stat-n" style="color:#E57373;">2.3★</span><div class="m-stat-l">App store rating</div></div>
+    </div>
+  </div>
+  <div class="m-sec">
+    <div class="m-lbl">What's actually happening</div>
+    <div class="m-txt">Points expire without a single notification. The app needs re-login every session. Every email goes to all 900K people at once, same message, same offer, regardless of what they bought, where they shop, or when they last visited.</div>
+  </div>
+  <div class="m-hl bad"><strong>This isn't a loyalty program problem.</strong> It's a communication problem dressed up as a technology problem. The tech stack works fine. Nobody is listening to what the data is saying.</div>
+  <div class="m-sec">
+    <div class="m-lbl">The business cost</div>
+    <div class="m-txt">Industry average active rate for retail loyalty programs in APAC is around 48 to 52%. Sundal sits at 19%. That gap represents preventable churn: customers who would come back if Sundal just gave them a reason to.</div>
+  </div>`
+},
+
+'insight':{
+  eye:'The Observation',
+  title:'The Thing I Noticed',
+  html:`
+  <div class="m-sec">
+    <div class="m-txt">When I was building out the client research, one number didn't fit the pattern at all.</div>
+  </div>
+  <div class="m-hl warn">
+    <strong>Nungambakkam store, Chennai:</strong> 61% repeat visit rate. Zero loyalty app usage. No CRM automation. Just a store manager who runs a WhatsApp group where he tells his regulars what arrived fresh that morning.
+  </div>
+  <div class="m-sec">
+    <div class="m-txt">The digital loyalty platform had 4% weekly active users. This store had 61% repeat visits with no technology at all.</div>
+  </div>
+  <div class="m-sec">
+    <div class="m-lbl">What it means</div>
+    <div class="m-txt">That's not a fluke. That's the product telling you what actually works. People don't want a points system, they want to feel remembered. The whole Greentern engagement becomes one question: how do we make that WhatsApp group scale to 900,000 people?</div>
+  </div>
+  <div class="m-hl good">This is also why the campaign is called "Sundal knows you" and not "Sundal rewards you." The shift in framing changes everything downstream.</div>`
+},
+
+'campaign':{
+  eye:'Campaign Strategy · Sundal',
+  title:'"Sundal Knows You."',
+  html:`
+  <div class="m-sec">
+    <div class="m-txt">The campaign isn't about the loyalty program. It's about making Sundal feel like it actually remembers you, the way a good neighbourhood store does.</div>
+  </div>
+  <div class="m-hl"><strong>The core idea:</strong> Most loyalty campaigns say "here are your points." This one says "here's what you usually buy, want it before you run out?" That's the difference between a loyalty program and a loyalty experience.</div>
+  <div class="m-sec">
+    <div class="m-lbl">What we're trying to do</div>
+    <div class="m-txt">Reactivate dormant loyalty members. Position Greentern's CRM work as the reason this transformation happens. Give Sundal's leadership proof that AI personalisation actually moves numbers.</div>
+  </div>
+  <div class="m-sec">
+    <div class="m-lbl">Where we show up</div>
+    <div class="m-txt"><strong>LinkedIn</strong>: Greentern thought leadership posts (real numbers, real observations)<br><strong>Email</strong>: personalised reactivation sequences to dormant members<br><strong>Webinar</strong>: live session for APAC retail CX leaders<br><strong>In-app push</strong>: post-Greentern CRM implementation</div>
+  </div>
+  <div class="m-sec">
+    <div class="m-lbl">The 90-day arc</div>
+    <div class="m-txt"><strong>Month 1: Listen.</strong> Audit, segment, understand. Don't send anything yet.<br><strong>Month 2: Say something worth hearing.</strong> Behaviour-triggered, personalised messages. Nothing generic.<br><strong>Month 3: Prove it worked.</strong> Report, publish, turn results into Greentern content.</div>
+  </div>
+  <div class="m-stats">
+    <div class="m-stat"><span class="m-stat-n">200K</span><div class="m-stat-l">Reactivation target</div></div>
+    <div class="m-stat"><span class="m-stat-n">35%</span><div class="m-stat-l">Email open rate goal</div></div>
+    <div class="m-stat"><span class="m-stat-n">48%</span><div class="m-stat-l">Active member target</div></div>
+  </div>`
+},
+
+'personas':{
+  eye:'Research · Sundal',
+  title:'Three Customers. Three Problems.',
+  html:`
+  <div class="m-sec">
+    <div class="m-lbl">Meera, 29 · UX Designer · Bengaluru 🧘</div>
+    <div class="m-txt">Shops every 10 days. Reads labels, health-first. Doesn't know her points balance because the app requires re-login every single session. She'd be loyal if it was easier.</div>
+  </div>
+  <div class="m-sec">
+    <div class="m-lbl">Priya, 38 · Working mom · Singapore 🛒</div>
+    <div class="m-txt">Bulk buyer. Spends ₹8K/month on average. Has 4,200 points and no idea what they're worth or when they expire. The loyalty program feels like homework. She wants rewards that show up without her having to chase them.</div>
+  </div>
+  <div class="m-sec">
+    <div class="m-lbl">Arjun, 23 · Student · Kuala Lumpur 📱</div>
+    <div class="m-txt">Came in once for a mango lassi. Got a loyalty sign-up push notification. Never came back. Not because he didn't like Sundal, but because no one gave him a reason to return.</div>
+  </div>
+  <div class="m-hl">Three different people. One shared problem: Sundal doesn't know they exist as individuals. It knows them as rows in a database.</div>`
+},
+
+'headline':{
+  eye:'Collateral · Sundal',
+  title:'Draft vs. Final',
+  html:`
+  <div class="m-sec">
+    <div class="m-lbl">First draft headline</div>
+    <div class="m-ai-box raw">"Greentern Helps Sundal Optimize Their CRM Strategy Through AI-Powered Technology Solutions Across APAC Markets"</div>
+  </div>
+  <div class="m-sec">
+    <div class="m-lbl">Why I threw it out</div>
+    <div class="m-ai-box think">That says what we did. Nobody reads a one-pager to learn about the vendor. They read it to see if they're in the problem being described. This headline talks about Greentern, not about Sundal's situation.</div>
+  </div>
+  <div class="m-sec">
+    <div class="m-lbl">What I sent instead</div>
+    <div class="m-ai-box final">"Turning 900K Loyalty Members Into Actual Customers"</div>
+  </div>
+  <div class="m-txt" style="margin-top:12px;font-size:13px;color:#6B7280;">Client's problem. Client's scale. No vendor language. One line that makes the reader think "wait, that's us."</div>`
+},
+
+'onepager':{
+  eye:'Collateral · Sundal',
+  title:'The Sundal One-Pager',
+  html:`
+  <div style="background:#F8F5FF;border-radius:12px;overflow:hidden;margin-bottom:14px;">
+    <div style="background:linear-gradient(135deg,#2D1463,#1E0A3C);padding:22px 24px;color:white;">
+      <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:rgba(205,181,255,0.55);margin-bottom:8px;">GREENTERN · CLIENT ADVISORY BRIEF · CONFIDENTIAL</div>
+      <div style="font-family:'Architects Daughter',cursive;font-size:19px;margin-bottom:8px;line-height:1.3;">Turning 900K Loyalty Members Into Actual Customers</div>
+      <div style="font-size:12px;color:rgba(205,181,255,0.6);">A CRM + AI transformation engagement for Sundal · India & Southeast Asia</div>
+    </div>
+    <div style="padding:18px 22px;display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div>
+        <div class="m-lbl">The Business Problem</div>
+        <div style="font-size:12.5px;color:#2D2060;line-height:1.7;">Sundal has loyalty members. Sundal does not have loyal customers. 81% of their 900K member base hasn't engaged in over 90 days, not because of the product, but because every message they send sounds like it was written for nobody.</div>
+      </div>
+      <div>
+        <div class="m-lbl">What Greentern Did</div>
+        <div style="font-size:12.5px;color:#2D2060;line-height:1.8;">Full CRM audit · AI-powered member segmentation into 11 behavioral cohorts · Loyalty tier redesign · Behavior-triggered communication logic · Omnichannel engagement playbook</div>
+      </div>
+      <div>
+        <div class="m-lbl">Early Results (Week 8)</div>
+        <div style="font-size:12.5px;color:#2D2060;line-height:1.9;">Email open rate: 12% → 31%<br>Active members: 19% → 38%<br>App store rating: 2.3★ → 3.8★<br>Repeat purchase rate: +22%</div>
+      </div>
+      <div>
+        <div class="m-lbl">Why It Worked</div>
+        <div style="font-size:12.5px;color:#2D2060;line-height:1.7;">Four weeks of listening before a single message changed. The technology was never the problem. Greentern fixed the thinking, and the tools followed.</div>
+      </div>
+    </div>
+    <div style="padding:10px 22px;border-top:1.5px dashed rgba(0,0,0,0.08);display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:9.5px;color:#9080B8;">
+      <span>Greentern Consulting Pte. Ltd. · Singapore</span>
+      <span style="color:#7C3AED;">Confidential · Not for distribution</span>
+    </div>
+  </div>`
+},
+
+'webinar':{
+  eye:'Webinar Campaign · Greentern × APAC',
+  title:'"Why 81% of Loyalty Programs Are Expensive Mailing Lists"',
+  html:`
+  <div style="background:linear-gradient(135deg,#1E0A3C,#12082A);border-radius:10px;padding:18px 20px;color:white;margin-bottom:16px;">
+    <div style="font-family:'DM Mono',monospace;font-size:9px;color:rgba(205,181,255,0.55);margin-bottom:6px;">📡 LIVE WEBINAR · GREENTERN × APAC RETAIL LEADERS</div>
+    <div style="font-family:'Architects Daughter',cursive;font-size:17px;margin-bottom:10px;line-height:1.3;">Why 81% of Loyalty Programs Are Just Expensive Mailing Lists</div>
+    <div style="font-size:11.5px;color:rgba(205,181,255,0.55);">Thursday 17 July · 11:00 AM SGT · 60 min + Q&A · Via Zoom</div>
+  </div>
+  <div class="m-sec">
+    <div class="m-lbl">Email 1: Invite</div>
+    <div class="m-email">
+      <div class="m-email-type">invite</div>
+      <div class="m-email-subj">Your loyalty program has 900K members. How many are actually loyal?</div>
+      <div class="m-email-body">Quick question: when did you last hear from a loyalty member who wasn't responding to a discount?
+
+Most programs are great at collecting points. Not great at building the kind of relationship where someone thinks of your brand first.
+
+On 17 July, we're walking through what separates a program that retains customers from one that just delays their exit. Live data from an ongoing engagement. No slides. No vendor pitch.
+
+[Register here →]</div>
+    </div>
+  </div>
+  <div class="m-sec">
+    <div class="m-lbl">Email 3: Day-before reminder</div>
+    <div class="m-email">
+      <div class="m-email-type">reminder</div>
+      <div class="m-email-subj">Tomorrow, 11 AM SGT: one thing to think about before you join</div>
+      <div class="m-email-body">What percentage of your loyalty members made a purchase in the last 90 days?
+
+If you don't know that number off the top of your head, that's actually the most important thing we'll talk about tomorrow.
+
+See you at 11. [Zoom link]</div>
+    </div>
+  </div>
+  <div class="m-sec">
+    <div class="m-lbl">Email 5: Follow-up</div>
+    <div class="m-email">
+      <div class="m-email-type">follow-up</div>
+      <div class="m-email-subj">The recording, the framework, and the one question everyone asked</div>
+      <div class="m-email-body">The question everyone kept asking: "How long until we see results?"
+
+Week 4: 19% to 27% active members.
+Week 8: 38%.
+
+The answer isn't speed, it's sequence. Audit first. Segment next. Communicate last.
+
+P.S. If someone on your team should have been on this call, forward them the recording. That's usually where the real conversation starts.</div>
+    </div>
+  </div>`
+},
+
+'casestudy':{
+  eye:'Case Study · Speculative',
+  title:'Sundal × Greentern',
+  html:`
+  <div class="m-sec">
+    <div class="m-lbl">The short version</div>
+    <div class="m-txt">Sundal came to Greentern with a data problem disguised as a loyalty problem. Twelve weeks later: active members doubled, app rating climbed from 2.3 to 3.8, and repeat purchase rate in the reactivated segment rose 22%.</div>
+  </div>
+  <div class="m-sec">
+    <div class="m-lbl">The challenge</div>
+    <div class="m-txt">The app required re-login every session. Points expired silently. The same email went to all 900K members at once regardless of purchase history, location, or recency. Sundal's best-performing store had a 61% repeat visit rate with no loyalty app at all. That gap explained the whole problem.</div>
+  </div>
+  <div class="m-sec">
+    <div class="m-lbl">Before vs. After</div>
+    <div class="m-ba">
+      <div class="m-before">
+        <div class="m-ba-lbl">Before</div>
+        <ul>
+          <li>19% active members</li>
+          <li>12% email open rate</li>
+          <li>2.3★ app rating</li>
+          <li>Zero personalization</li>
+          <li>Points expired silently</li>
+        </ul>
+      </div>
+      <div class="m-after">
+        <div class="m-ba-lbl">After · Week 12</div>
+        <ul>
+          <li>38% active members</li>
+          <li>31% email open rate</li>
+          <li>3.8★ app rating</li>
+          <li>11 behavioral segments</li>
+          <li>Expiry alerts at 30 / 7 / 1 day</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="m-sec">
+    <div class="m-lbl">The part that surprised everyone</div>
+    <div class="m-hl good">The biggest engagement spike didn't come from the reactivation campaign. It came from one notification: <strong>"Meera, your oat milk is probably running out."</strong> Sent based on average repurchase cadence. 68% of recipients made a purchase within 48 hours. No discount. No urgency. Just a brand that paid attention.</div>
+  </div>`
+},
+
+'content':{
+  eye:'Content Strategy · LinkedIn',
+  title:'30 Days of LinkedIn',
+  html:`
+  <div class="m-sec">
+    <div class="m-txt">Four types of posts, rotated through the month. The goal isn't posting consistently, it's building a point of view that makes Greentern the first name that comes up when a retail CMO searches "loyalty program not working."</div>
+  </div>
+  <div class="m-sec">
+    <div class="m-lbl">Post type logic</div>
+    <div class="m-txt"><span style="background:#EDE5FF;color:#6D28D9;padding:2px 7px;border-radius:6px;font-size:11px;font-family:'DM Mono',monospace;">Thought</span> A take or observation: makes people stop scrolling<br><span style="background:#FFF3D0;color:#92400E;padding:2px 7px;border-radius:6px;font-size:11px;font-family:'DM Mono',monospace;margin-top:4px;display:inline-block;">Data</span> A number with context: makes people save the post<br><span style="background:#E0FFF4;color:#0D6E47;padding:2px 7px;border-radius:6px;font-size:11px;font-family:'DM Mono',monospace;margin-top:4px;display:inline-block;">Story</span> A real client moment, made human<br><span style="background:#FFE8E8;color:#C53030;padding:2px 7px;border-radius:6px;font-size:11px;font-family:'DM Mono',monospace;margin-top:4px;display:inline-block;">Engage</span> Poll or question: drives comments</div>
+  </div>
+  <div class="m-sec">
+    <div class="m-lbl">Post 1: written in full</div>
+    <div class="m-email" style="background:#F0FFFA;border-color:#C8E6D9;">
+      <div class="m-email-body">A grocery chain with 900K loyalty members came to us with a problem.
+
+81% of them hadn't made a purchase in 90 days.
+
+That's not a loyalty problem. That's a communication problem.
+
+Every message they sent was identical. Same offer. Same subject line. To all 900,000 people, regardless of what they'd bought or when they'd last visited.
+
+So we stopped changing the offers. And started listening to the data.
+
+The store with the highest repeat rate in their entire network? No app. No CRM. Just a store manager with a WhatsApp group.
+
+Week 8: active member rate went from 19% to 38%.
+
+More on Thursday. Link in comments.</div>
+    </div>
+  </div>
+  <div class="m-sec">
+    <div class="m-lbl">Post 2: the one that travels</div>
+    <div class="m-email" style="background:#F0FFFA;border-color:#C8E6D9;">
+      <div class="m-email-body">We sent one notification last month.
+
+It said: "Your oat milk is probably running out."
+
+68% of recipients made a purchase within 48 hours.
+
+No discount. No urgency timer. No "we miss you."
+
+Just a brand that paid attention.
+
+That's the version of AI that doesn't feel like AI.</div>
+    </div>
+  </div>
+  <div class="m-sec">
+    <div class="m-lbl">Sample calendar: Week 1</div>
+    <div class="m-calendar">
+      <div class="m-cal-day"><div class="day-n">Mon</div><span class="day-type type-t">Thought</span><div class="day-c">Why loyalty programs plateau at 20% active members</div></div>
+      <div class="m-cal-day"><div class="day-n">Wed</div><span class="day-type type-d">Data</span><div class="day-c">APAC loyalty stat: 81% inactive within 6 months</div></div>
+      <div class="m-cal-day"><div class="day-n">Thu</div><span class="day-type type-e">Engage</span><div class="day-c">Poll: "What % of your loyalty members bought this quarter?"</div></div>
+      <div class="m-cal-day"><div class="day-n">Fri</div><span class="day-type type-s">Story</span><div class="day-c">The WhatsApp group that beat the loyalty app</div></div>
+    </div>
+  </div>`
+},
+
+'kanban':{
+  eye:'Project Management · Sundal Engagement',
+  title:'The Board',
+  html:`
+  <div class="m-sec">
+    <div class="m-txt">Everything from the Sundal engagement, mapped out. I use project boards because when you're managing content, design, email, and webinar streams in parallel, something always slips if you're not watching it.</div>
+  </div>
+  <div class="m-kanban">
+    <div class="m-kcol">
+      <div class="m-kcol-ttl"><div class="m-kdot" style="background:#9080B8;"></div>Brief</div>
+      <div class="m-kcard">Month 2 campaign outline<div class="m-kcard-meta">Strategy · Jul 20</div></div>
+      <div class="m-kcard">Webinar speaker brief<div class="m-kcard-meta">Internal · Jul 10</div></div>
+    </div>
+    <div class="m-kcol">
+      <div class="m-kcol-ttl"><div class="m-kdot" style="background:#FFD166;"></div>In Progress</div>
+      <div class="m-kcard">Case study: final edit<div class="m-kcard-meta">Content · Jul 8</div></div>
+      <div class="m-kcard">Week 3 LinkedIn posts<div class="m-kcard-meta">Social · Jul 7</div></div>
+      <div class="m-kcard">Webinar deck<div class="m-kcard-meta">Design · Jul 9</div></div>
+    </div>
+    <div class="m-kcol">
+      <div class="m-kcol-ttl"><div class="m-kdot" style="background:#CDB5FF;"></div>Review</div>
+      <div class="m-kcard">One-pager: partner sign-off<div class="m-kcard-meta">Collateral · Jul 6</div></div>
+      <div class="m-kcard">Email sequence copy<div class="m-kcard-meta">Email · Jul 7</div></div>
+    </div>
+    <div class="m-kcol">
+      <div class="m-kcol-ttl"><div class="m-kdot" style="background:#06D6A0;"></div>Done ✓</div>
+      <div class="m-kcard">Client research brief<div class="m-kcard-meta">✓ Jul 1</div></div>
+      <div class="m-kcard">Campaign strategy<div class="m-kcard-meta">✓ Jul 2</div></div>
+      <div class="m-kcard">Persona mapping (3)<div class="m-kcard-meta">✓ Jul 2</div></div>
+      <div class="m-kcard">Email sequence (5)<div class="m-kcard-meta">✓ Jul 4</div></div>
+    </div>
+  </div>`
+},
+
+'reporting':{
+  eye:'Reporting & Analysis · Speculative',
+  title:'Week 8: What Moved',
+  html:`
+  <div class="m-stats">
+    <div class="m-stat"><span class="m-stat-n" style="color:#66BB6A;">38%</span><div class="m-stat-l">Active members · was 19%</div></div>
+    <div class="m-stat"><span class="m-stat-n" style="color:#66BB6A;">31%</span><div class="m-stat-l">Email open rate · was 12%</div></div>
+    <div class="m-stat"><span class="m-stat-n" style="color:#66BB6A;">3.8★</span><div class="m-stat-l">App rating · was 2.3</div></div>
+  </div>
+  <div class="m-sec" style="margin-top:16px;">
+    <div class="m-lbl">Three things I noticed in the data</div>
+    <div class="m-hl warn"><strong>The Thursday effect:</strong> Emails sent Thursday at 7 PM SGT had a 41% open rate. Monday 9 AM had 24%. Sundal's entire send schedule was Monday mornings. One calendar change, meaningful difference.</div>
+    <div class="m-hl" style="margin-top:8px;"><strong>Segment 7 is the hidden opportunity:</strong> Occasional high-spenders who shop twice a month but spend ₹6K+ per visit. Most were ignored in the old system. They had the highest conversion rate in the reactivation campaign.</div>
+    <div class="m-hl bad" style="margin-top:8px;"><strong>The app crash problem still isn't fixed:</strong> Weekend sessions failing for 8% of users. CRM numbers are strong but this will cap growth around Month 4 if the tech team doesn't patch the session timeout issue. I flagged it in writing.</div>
+  </div>
+  <div class="m-sec">
+    <div class="m-lbl">What I'd do in Month 3</div>
+    <div class="m-txt">Double down on Segment 7. Switch all campaigns to Thursday evening sends. Push engineering on the crash fix. And rename "Sun Points." Nobody knows what that means or what to do with them.</div>
+  </div>`
+},
+
+'ai':{
+  eye:'AI-First Workflow · How I Work',
+  title:'How I Actually Used AI',
+  html:`
+  <div class="m-sec">
+    <div class="m-txt">I use AI the way I use a calculator: fast, doesn't get tired, and wrong in ways that are easy to catch if you know what you're looking for. Two real examples from this project.</div>
+  </div>
+  <div class="m-sec">
+    <div class="m-lbl">Example 1: The webinar title</div>
+    <div class="m-ai-step">
+      <div class="m-ai-lbl" style="color:#6D28D9;">my prompt</div>
+      <div class="m-ai-box prompt">Write a webinar title about why loyalty programs fail. Targeting retail CMOs in APAC. Greentern is the host.</div>
+    </div>
+    <div class="m-ai-step">
+      <div class="m-ai-lbl" style="color:#6B7280;">AI gave me</div>
+      <div class="m-ai-box raw">"Unlocking Customer Loyalty: Strategies for APAC Retail Success in the AI Era"</div>
+    </div>
+    <div class="m-ai-step">
+      <div class="m-ai-lbl" style="color:#92400E;">my reaction</div>
+      <div class="m-ai-box think">"Unlocking" and "AI Era" are the two most overused phrases in B2B marketing. This sounds like every webinar I've ever skipped. It tells the reader nothing uncomfortable.</div>
+    </div>
+    <div class="m-ai-step">
+      <div class="m-ai-lbl" style="color:#166534;">what I sent</div>
+      <div class="m-ai-box final">"Why 81% of Loyalty Programs Are Just Expensive Mailing Lists"</div>
+    </div>
+    <div class="m-txt" style="font-size:12.5px;color:#6B7280;margin-top:8px;">The stat is specific. The phrase is slightly uncomfortable. CMOs click on things that make them think "wait, is that us?"</div>
+  </div>
+  <div style="border-top:1.5px dashed rgba(0,0,0,0.1);margin:20px 0;"></div>
+  <div class="m-sec">
+    <div class="m-lbl">Example 2: Reactivation email</div>
+    <div class="m-ai-step">
+      <div class="m-ai-lbl" style="color:#6D28D9;">my prompt</div>
+      <div class="m-ai-box prompt">Reactivation email for dormant loyalty members. Warm tone. No discount. Create curiosity.</div>
+    </div>
+    <div class="m-ai-step">
+      <div class="m-ai-lbl" style="color:#6B7280;">AI gave me</div>
+      <div class="m-ai-box raw">Subject: "We miss you! Come back and earn double points this week 🎉"</div>
+    </div>
+    <div class="m-ai-step">
+      <div class="m-ai-lbl" style="color:#92400E;">my reaction</div>
+      <div class="m-ai-box think">"We miss you" is hollow. Every single brand says it. And it added a discount, the one thing I explicitly said not to do. It ignored the brief's most important constraint.</div>
+    </div>
+    <div class="m-ai-step">
+      <div class="m-ai-lbl" style="color:#166534;">what I used instead</div>
+      <div class="m-ai-box final">"Meera, your oat milk is probably running out." Behaviour-triggered, no discount, personal without being creepy. That was mine.</div>
+    </div>
+  </div>`
+}
+
+};
+
+function openModal(key){
+  const d = DATA[key];
+  if(!d) return;
+  document.getElementById('mEye').textContent = d.eye;
+  document.getElementById('mTitle').textContent = d.title;
+  document.getElementById('mBody').innerHTML = d.html;
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e){
+  if(e.target === document.getElementById('overlay')) closeModalDirect();
+}
+function closeModalDirect(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => {
+  if(e.key==='Escape') closeModalDirect();
+});
+
+// easter egg
+let t='';
+document.addEventListener('keydown', e => {
+  t += e.key.toLowerCase();
+  if(t.includes('sundal')){
+    t='';
+    const el=document.createElement('div');
+    el.style.cssText='position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#CDB5FF;color:#18103A;font-family:"Architects Daughter",cursive;font-size:14px;padding:12px 26px;border-radius:50px;z-index:9999;box-shadow:0 8px 28px rgba(0,0,0,0.3);white-space:nowrap;';
+    el.textContent='🥜 sundal: fictional brand. real instinct.';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),3500);
+  }
+  if(t.length>12) t=t.slice(-12);
+});
+</script>
+<!-- CURSOR TRAIL -->
+<script>
+(function(){
+  const symbols = ['%', '+', '×', '↑', '#', '✦', '$', '→', '◈', '±'];
+  const colors  = ['#CDB5FF','#B5E8C8','#FFB5C8','#FFD4B5','#B5DCFF','#FFF5B5','#B5FFE4'];
+  let last = 0;
+
+  function spawn(x, y){
+    const el = document.createElement('span');
+    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    const col = colors[Math.floor(Math.random() * colors.length)];
+    const angle = (Math.random() - 0.5) * 40;
+    const rise  = 28 + Math.random() * 18;
+    const drift = (Math.random() - 0.5) * 16;
+
+    Object.assign(el.style, {
+      position:      'fixed',
+      left:          (x + (Math.random() - 0.5) * 10) + 'px',
+      top:           (y + (Math.random() - 0.5) * 10) + 'px',
+      color:         col,
+      fontSize:      (16 + Math.random() * 10) + 'px',
+      fontFamily:    "'DM Mono', monospace",
+      fontWeight:    '500',
+      opacity:       '0.85',
+      pointerEvents: 'none',
+      userSelect:    'none',
+      zIndex:        '9999',
+      transform:     `rotate(${angle}deg)`,
+      transition:    'transform 0.75s ease, opacity 0.75s ease, top 0.75s ease, left 0.75s ease',
+      willChange:    'transform, opacity, top, left',
+    });
+
+    document.body.appendChild(el);
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        el.style.opacity   = '0';
+        el.style.top       = (parseFloat(el.style.top) - rise)  + 'px';
+        el.style.left      = (parseFloat(el.style.left) + drift) + 'px';
+        el.style.transform = `rotate(${angle + (Math.random() - 0.5) * 20}deg) scale(0.7)`;
+      });
+    });
+
+    setTimeout(() => el.remove(), 780);
+  }
+
+  function onMove(x, y){
+    const now = Date.now();
+    if(now - last < 80) return;   // throttle: one symbol per 80ms
+    last = now;
+    spawn(x, y);
+  }
+
+  document.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+  document.addEventListener('touchmove', e => {
+    const t = e.touches[0];
+    onMove(t.clientX, t.clientY);
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
